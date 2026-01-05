@@ -1,0 +1,83 @@
+# PIPEX
+
+description du projet :
+- Nous devons recodé le comportement d'un pipe dans un terminal bash
+- Nous devons donc executé une fonction demandé avec un premier argument et utilisé cette sortie pour executé la prochaine fonction demandé avec le deuxieme argument (et plus si bonus)
+- Nous avons plusieurs fonction a notre disposition pour gérer les cas d'erreur ou autre partie qui serait beaucoup trop long a recodé
+
+fonction autorisé :
+# ancien projet;
+- libft
+- ft_printf
+
+# lib unistd.h;
+- write
+- close
+- read
+- access
+- execve
+- fork
+- pipe
+- unlink
+
+# lib fcntl.h;
+- open
+- dup
+- dup2
+
+# lib stdlib.h; 
+- malloc
+- free
+- exit
+
+# lib stdio.h;
+- perror
+
+# lib string.h;
+- strerror
+
+# lib sys/wait.h;
+- wait
+- waitpid
+
+
+
+
+# description des fonctions non codé
+#
+#
+#
+
+write : Fonction pour écrire
+close : Fonction pour fermer un fichier qu'on a ouvert avec open
+read : Fonction qui li un text demandé, un fichier qu'on aurait ouvert avec open
+access : Fonction qui vérifie l'existence et les autorisations d'accès au fichier spécifié
+execve : Fonction exécute le programme correspondant au fichier. Celui-ci doit être un exécutable binaire ou bien un script commençant par une ligne du type
+fork : Fonction qui permet de creer des parents et enfants, un parent sera l'argument d'une commande qu'on va ducliquer et l'enfant sera celui qu'on va utliser dans une autre branche comme pour utiliser execve car cela modifie la valeur
+pipe : Fonction qui permet d'envoyer des donner a des d'autres programme, fonctionne un peu comme open
+unlink : Fonction qui permet de detruire un nom dans le systeme de fichiers
+
+open: Fonction qui permet d'ouvrir un fichier
+dup: 
+dup2: 
+
+malloc: Fonction qui permet d'alloué de la mémoire dans la heat (ou stake je sais plus)
+free: Fonction qui mpermet de libérer la mémoire qui a été alloué avec malloc
+exit: Fonction qui permet de quitté un programme (reprendre en expliquant mieux)
+
+perror:  Fonction qui affiche la sortie d'erreur sous forme de text
+
+strerror: Fonction qui renvoie l'erreur precise
+
+wait: suspend l'excution du processus jusqu'a se que les processus des fonctions enfants on terminer
+waitpid: Tous ces appels système attendent qu’un des fils du rocessus appelant change d’état, et permettent d’obtenir des informations sur le fils en question
+
+
+
+# source :
+https://learn.microsoft.com/fr-fr/
+https://www.man-linux-magique.net/index.html
+[les pages de man sur le site de free.fr](http://manpagesfr.free.fr/consulter.html)
+https://koor.fr/
+https://www.ibm.com/docs/fr
+https://www.die.net/
