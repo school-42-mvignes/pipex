@@ -57,11 +57,11 @@ fork : Fonction qui permet de creer des parents et enfants, un parent sera l'arg
 pipe : Fonction qui permet d'envoyer des donner a des d'autres programme, fonctionne un peu comme open
 unlink : Fonction qui permet de detruire un nom dans le systeme de fichiers
 
-open: Fonction qui permet d'ouvrir un fichier
-dup: 
-dup2: 
+open : Ouvre fichier → retourne fd  
+dup : Duplique fd vers plus petit disponible
+dup2 : Duplique oldfd vers newfd exact (ferme newfd avant)
 
-malloc: Fonction qui permet d'alloué de la mémoire dans la heat (ou stake je sais plus)
+malloc: Fonction qui permet d'alloué de la mémoire dans la heat
 free: Fonction qui mpermet de libérer la mémoire qui a été alloué avec malloc
 exit: Fonction qui permet de quitté un programme (reprendre en expliquant mieux)
 
@@ -72,6 +72,16 @@ strerror: Fonction qui renvoie l'erreur precise
 wait: suspend l'excution du processus jusqu'a se que les processus des fonctions enfants on terminer
 waitpid: Tous ces appels système attendent qu’un des fils du rocessus appelant change d’état, et permettent d’obtenir des informations sur le fils en question
 
+
+
+
+[⚠️ BLOCAGES COMMUNS]  
+
+fork/exec : if (fork() == 0) execve(...) → parent waitpid().  
+pipe : int p[2]; pipe(p); dup2(p[1], STDOUT_FILENO); avant exec.  
+dup2 : dup2(old, 1) redirige stdout vers pipe/fichier.  
+Norme : Check == -1 systématique + perror("error").  
+Mémoire : free après chaque malloc, sinon moulinette ragequit.
 
 
 # source :

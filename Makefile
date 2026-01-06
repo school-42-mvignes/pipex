@@ -6,7 +6,7 @@
 #    By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/01/03 11:38:26 by vignesmatth       #+#    #+#              #
-#    Updated: 2026/01/03 11:56:22 by vignesmatth      ###   ########.fr        #
+#    Updated: 2026/01/05 22:40:58 by vignesmatth      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -22,7 +22,7 @@ LIBFT_DIR   = libft
 LIBFT_LIB   = $(LIBFT_DIR)/libft.a
 
 #=====Code pipex=====#
-SRCS_DIR   = src
+SRCS_DIR   = srcs
 SRCS_LIB   = $(SRCS_DIR)/srcs.a
 
 
@@ -61,7 +61,7 @@ clean:
 fclean: clean
 	rm -f $(NAME)
 	@make fclean -C $(LIBFT_DIR)
-	@make Fclean -C $(SRCS_DIR)
+	@make fclean -C $(SRCS_DIR)
 
 re: fclean all
 

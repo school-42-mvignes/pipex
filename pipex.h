@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/03 11:53:34 by vignesmatth       #+#    #+#             */
-/*   Updated: 2026/01/05 19:27:43 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/01/06 11:02:42 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,24 +23,20 @@
 
 typedef struct s_cmd
 {
-	char	*cmd;
-	t_list	*param;
-	t_cmd	*next;
-}			t_cmd;
+	char			**args;
+	int				pos;
+	struct s_cmd	*next;
+}					t_cmd;
 
 typedef struct s_pipex
 {
-	char	*file1;
-	t_cmd	*cmd;
-	char	*file2;
-}			t_pipex;
+	char			*file1;
+	t_cmd			*cmd;
+	int				size;
+	char			*file2;
+}					t_pipex;
 
 /**********#=====FILE_MAIN.C=====#**********/
-int			main(int ac, char *av[]);
-t_pipex		init_pipex(t_pipex **pipex, char *av[], int ac);
-void		init_cmd(t_cmd **cmd, char *av[], int size);
-int			init_param(t_list **param, char *av);
-t_cmd		*ft_cmdnew(char *content);
-int			size_cmd(char *av[], int ac);
+int			main(int ac, char *av[], char **envp);
 
 #endif

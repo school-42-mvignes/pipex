@@ -6,7 +6,7 @@
 #    By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/01/03 11:50:58 by vignesmatth       #+#    #+#              #
-#    Updated: 2026/01/03 11:57:25 by vignesmatth      ###   ########.fr        #
+#    Updated: 2026/01/05 22:39:18 by vignesmatth      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -26,7 +26,7 @@ OBJS	  	= $(SRCS:.c=.o)
 
 all: $(NAME)
 
-$(NAME): $(OBJS) ../push_swap.h
+$(NAME): $(OBJS) ../pipex.h
 	ar rcs $(NAME) $(OBJS)
 
 clean:
