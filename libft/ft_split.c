@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 22:28:43 by mvignes           #+#    #+#             */
-/*   Updated: 2025/11/16 17:51:21 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/01/08 20:01:10 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,9 +42,9 @@ static int	split(char **total_words, char const *s, char c, int nb_words)
 		if (s[i] != c && (s[i + 1] == c || s[i + 1] == '\0'))
 		{
 			total_words[nb_words] = malloc(sizeof(char) * (i - start + 2));
-			if (!total_words)
+			if (!total_words[nb_words])
 			{
-				while (nb_words-- >= 0)
+				while (nb_words-- > 0)
 					free(total_words[nb_words]);
 				return (0);
 			}

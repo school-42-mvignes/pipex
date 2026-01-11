@@ -75,13 +75,13 @@ waitpid: Tous ces appels système attendent qu’un des fils du rocessus appelan
 
 
 
-[⚠️ BLOCAGES COMMUNS]  
+#BLOCAGES COMMUNS
 
-fork/exec : if (fork() == 0) execve(...) → parent waitpid().  
-pipe : int p[2]; pipe(p); dup2(p[1], STDOUT_FILENO); avant exec.  
-dup2 : dup2(old, 1) redirige stdout vers pipe/fichier.  
-Norme : Check == -1 systématique + perror("error").  
-Mémoire : free après chaque malloc, sinon moulinette ragequit.
+fork/exec : if (fork() == 0) execve(...) → parent waitpid().
+pipe : int p[2]; pipe(p); dup2(p[1], STDOUT_FILENO); avant exec.
+dup2 : dup2(old, 1) redirige stdout vers pipe/fichier.
+Norme : Check == -1 systématique + perror("error").
+Mémoire : free après chaque malloc
 
 
 # source :
@@ -91,3 +91,70 @@ https://www.man-linux-magique.net/index.html
 https://koor.fr/
 https://www.ibm.com/docs/fr
 https://www.die.net/
+cahier de lily
+
+comportement du heredoc :
+
+pipex git:(master) ✗ << test     
+heredoc> oui
+heredoc> bonjour
+heredoc> faut         
+heredoc> que 
+heredoc> je
+heredoc> reproduise
+heredoc> cela
+heredoc> pour
+heredoc> valider?
+heredoc> mon test
+heredoc> ok donc si j'ecris le mot test
+heredoc> cela ne ferme pas parce que test nest pas le premier mot
+heredoc> et si apres test il y a un mot qu es ce aue cela fait ?
+heredoc> test ca par exemple 
+heredoc> ok il faut juste le mot sans rien 
+heredoc> oh le gogole a raconter ta vie dans un heredoc, tu n'as rien d'autre a faire matthieu, sr
+x
+oui
+bonjour
+faut
+que
+je
+reproduise
+cela
+pour
+valider?
+mon test
+ok donc si j'ecris le mot test
+cela ne ferme pas parce que test nest pas le premier mot
+et si apres test il y a un mot qu es ce aue cela fait ?
+test ca par exemple
+ok il faut juste le mot sans rien
+oh le gogole a raconter ta vie dans un heredoc, tu n'as rien d'autre a faire matthieu, srx
+heredoc> test
+➜  pipex git:(master) ✗ 
+
+
+# 1. Norme
+norminette *.c *.h
+
+# 2. Compilation
+make re
+make clean  # Vérifie que .o sont supprimés
+make fclean # Vérifie que l'exécutable est supprimé
+
+# 3. Tests fonctionnels
+./pipex infile "cat" "wc -l" outfile
+./pipex infile "grep test" "wc -w" outfile
+./pipex infile "ls -la" "grep pipex" outfile
+
+# 4. Gestion d'erreurs
+./pipex  # Sans arguments
+./pipex infile  # Arguments manquants
+./pipex fichier_qui_existe_pas "cat" "wc" outfile
+./pipex infile "commandebidon" "wc" outfile
+chmod 000 outfile && ./pipex infile "cat" "wc" outfile
+
+# 5. Comparaison bash
+echo "test1\ntest2" > in
+./pipex in "cat" "wc -l" out1
+< in cat | wc -l > out2
+diff out1 out2  # Doit être identique
