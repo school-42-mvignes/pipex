@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/03 11:56:50 by vignesmatth       #+#    #+#             */
-/*   Updated: 2026/01/11 19:04:42 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/01/12 02:51:47 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,6 +92,8 @@ int	main(int ac, char *av[], char **envp)
 	pipex = malloc(sizeof(t_pipex));
 	if (!pipex)
 		return (1);
+	if (!ft_strncmp(av[1], "here_doc", 8))
+		here_doc(pipex, av[2]);
 	if (!init_pipex(pipex, av, ac, envp))
 	{
 		free(pipex);
@@ -99,5 +101,7 @@ int	main(int ac, char *av[], char **envp)
 	}
 	status = execute_pipex(pipex);
 	free_all(pipex);
+	if (!ft_strncmp(av[1], "here_doc", 8))
+		delete_here_doc(pipex);
 	return (status);
 }
