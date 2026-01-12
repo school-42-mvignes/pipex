@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/08 18:03:37 by mvignes           #+#    #+#             */
-/*   Updated: 2026/01/11 19:05:02 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/01/12 13:03:57 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,10 @@ void	last_child(t_pipex *pipex, t_cmd *cmd, int pipe[2])
 {
 	close(pipe[1]);
 	redirect_fd(pipe[0], STDIN_FILENO);
-	pipex->outfile_fd = open_file_write(pipex->outfile);
+	if (!ft_strncmp(pipex->infile, ".here_doc", 8))
+		pipex->outfile_fd = open_file_write_here_doc(pipex->outfile);
+	else
+		pipex->outfile_fd = open_file_write(pipex->outfile);
 	if (pipex->outfile_fd == -1)
 	{
 		close(pipe[0]);

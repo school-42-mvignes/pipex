@@ -6,7 +6,7 @@
 #    By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/01/03 11:50:58 by vignesmatth       #+#    #+#              #
-#    Updated: 2026/01/12 02:26:01 by mvignes          ###   ########.fr        #
+#    Updated: 2026/01/12 11:38:55 by mvignes          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -17,8 +17,8 @@ SRCS		= child.c\
 			utils.c\
 			here_doc.c\
 			path_and_exec.c\
-			../get_next_line/get_next_line.c\
-			../get_next_line/get_next_line_utils.c\
+			../get_next_line_pipex/get_next_line.c\
+			../get_next_line_pipex/get_next_line_utils.c\
 
 
 NAME   		= pipex_bonus.a

@@ -6,14 +6,14 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/03 11:53:34 by vignesmatth       #+#    #+#             */
-/*   Updated: 2026/01/12 02:52:14 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/01/12 13:38:09 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PIPEX_BONUS_H
 # define PIPEX_BONUS_H
 
-# include "../get_next_line/get_next_line.h"
+# include "../get_next_line_pipex/get_next_line.h"
 # include "../libft/libft.h"
 # include <fcntl.h>
 # include <stdio.h>
@@ -87,5 +87,9 @@ pid_t				create_fork(void);
 
 /**********#=====HERE_DOC.C=====#**********/
 void				here_doc(t_pipex *pipex, char *av2);
+int					open_file_write_here_doc(char *outfile);
+int					init_cmd_here_doc(t_pipex *pipex, t_cmd **cmd, char *av[]);
+int					init_pipex_here_doc(t_pipex *pipex, char *av[], int ac,
+						char **environement);
 
 #endif
