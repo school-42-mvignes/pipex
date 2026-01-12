@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/03 11:53:34 by vignesmatth       #+#    #+#             */
-/*   Updated: 2026/01/12 13:38:09 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/01/12 14:41:06 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,11 +34,9 @@ typedef struct s_pipex
 	int				infile_fd;
 	char			*outfile;
 	int				outfile_fd;
-	int				*pipefd;
 	pid_t			last_pid;
 	t_cmd			*cmd;
 	char			**envp;
-	int				pos;
 	int				size;
 }					t_pipex;
 

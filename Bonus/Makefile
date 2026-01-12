@@ -6,17 +6,17 @@
 #    By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/01/03 11:50:58 by vignesmatth       #+#    #+#              #
-#    Updated: 2026/01/12 11:38:55 by mvignes          ###   ########.fr        #
+#    Updated: 2026/01/12 14:00:56 by mvignes          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-SRCS		= child.c\
-			child_mid.c\
-			create.c\
-			file_main.c\
-			utils.c\
-			here_doc.c\
-			path_and_exec.c\
+SRCS		= child_bonus.c\
+			child_mid_bonus.c\
+			create_bonus.c\
+			file_main_bonus.c\
+			utils_bonus.c\
+			here_doc_bonus.c\
+			path_and_exec_bonus.c\
 			../get_next_line_pipex/get_next_line.c\
 			../get_next_line_pipex/get_next_line_utils.c\
 

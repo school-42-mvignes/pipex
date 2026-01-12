@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   path_and_exec.c                                    :+:      :+:    :+:   */
+/*   path_and_exec_bonus.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/08 17:56:03 by mvignes           #+#    #+#             */
-/*   Updated: 2026/01/11 19:04:26 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/01/12 14:40:44 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,8 +90,6 @@ void	exec_cmd(t_pipex *pipex, char **args, char **envp)
 		ft_putendl_fd(": command not found", 2);
 		exit(127);
 	}
-	pipex->pos++;
-	printf("position = %i\n", pipex->pos);
 	execve(cmd_path, args, envp);
 	perror(cmd_path);
 	free(cmd_path);

@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/08 18:03:37 by mvignes           #+#    #+#             */
-/*   Updated: 2026/01/11 19:05:16 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/01/12 14:39:56 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,6 @@ void	first_child(t_pipex *pipex, int pipefd[2])
 	redirect_fd(pipex->infile_fd, STDIN_FILENO);
 	redirect_fd(pipefd[1], STDOUT_FILENO);
 	close(pipefd[0]);
-	pipex->pos = 0;
 	exec_cmd(pipex, pipex->cmd->args, pipex->envp);
 }
 

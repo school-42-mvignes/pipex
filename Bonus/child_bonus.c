@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   child.c                                            :+:      :+:    :+:   */
+/*   child_bonus.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/08 18:03:37 by mvignes           #+#    #+#             */
-/*   Updated: 2026/01/12 13:03:57 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/01/12 14:40:31 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,6 @@ void	first_child(t_pipex *pipex, int pipefd[2])
 	redirect_fd(pipex->infile_fd, STDIN_FILENO);
 	redirect_fd(pipefd[1], STDOUT_FILENO);
 	close(pipefd[0]);
-	pipex->pos = 0;
 	exec_cmd(pipex, pipex->cmd->args, pipex->envp);
 }
 
