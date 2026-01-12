@@ -6,7 +6,7 @@
 #    By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/01/03 11:50:58 by vignesmatth       #+#    #+#              #
-#    Updated: 2026/01/11 18:43:32 by mvignes          ###   ########.fr        #
+#    Updated: 2026/01/12 21:11:36 by mvignes          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -17,13 +17,13 @@ SRCS		= child.c\
 			path_and_exec.c\
 
 
-NAME   		= mandatory.a
+NAME		= mandatory.a
 INCLUDES	= -I. -I.. -I../libft
-CC          = gcc
-CFLAGS      = -Wall -Wextra -Werror -g
+CC			= gcc
+CFLAGS		= -Wall -Wextra -Werror -g
 
 RM			= rm -f
-OBJS	  	= $(SRCS:.c=.o)
+OBJS		= $(SRCS:.c=.o)
 
 %.o: %.c ../pipex.h
 	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@

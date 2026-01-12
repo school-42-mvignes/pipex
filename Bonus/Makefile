@@ -6,7 +6,7 @@
 #    By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/01/03 11:50:58 by vignesmatth       #+#    #+#              #
-#    Updated: 2026/01/12 14:00:56 by mvignes          ###   ########.fr        #
+#    Updated: 2026/01/12 21:12:36 by mvignes          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -21,13 +21,13 @@ SRCS		= child_bonus.c\
 			../get_next_line_pipex/get_next_line_utils.c\
 
 
-NAME   		= pipex_bonus.a
+NAME		= pipex_bonus.a
 INCLUDES	= -I. -I.. -I../libft
-CC          = gcc
-CFLAGS      = -Wall -Wextra -Werror -g
+CC			= gcc
+CFLAGS		= -Wall -Wextra -Werror -g
 
 RM			= rm -f
-OBJS	  	= $(SRCS:.c=.o)
+OBJS		= $(SRCS:.c=.o)
 
 %.o: %.c pipex_bonus.h
 	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
