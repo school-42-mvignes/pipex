@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/03 11:56:50 by vignesmatth       #+#    #+#             */
-/*   Updated: 2026/01/11 19:05:21 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/01/15 17:58:51 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,7 +80,7 @@ int	main(int ac, char *av[], char **envp)
 	t_pipex	*pipex;
 	int		status;
 
-	if (ac < 5)
+	if (ac != 5)
 	{
 		ft_putendl_fd("Usage: ./pipex infile cmd1 cmd2 outfile", 2);
 		return (1);
