@@ -6,7 +6,7 @@
 #    By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/01/03 11:38:26 by vignesmatth       #+#    #+#              #
-#    Updated: 2026/01/12 11:38:07 by mvignes          ###   ########.fr        #
+#    Updated: 2026/01/15 18:14:55 by mvignes          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -54,7 +54,20 @@ $(NAME): $(LIBFT_LIB) $(MANDATORY_LIB)
 
 bonus: $(LIBFT_LIB) $(BONUS_LIB)
 	$(CC) $(CFLAGS) $(BONUS_LIB) $(LIBFT_LIB) -o $(NAME)
-
+	@printf "\e[1;32m\n"
+	@printf " ______ _____ ______ _______ _    _  \n"
+	@printf "(_____ (_____|_____ (_______) \  / / \n"
+	@printf " _____) ) _   _____) )____   \ \/ /  \n"
+	@printf "|  ____/ | | |  ____/  ___)   )  (   \n"
+	@printf "| |     _| |_| |    | |_____ / /\ \  \n"
+	@printf "|_|    (_____)_|    |_______)_/  \_\ \n"
+	@printf "\n"
+	@printf " _ __ _____   _(_) __ _ _ ___  ___  ___  \n"
+	@printf "| '_ ' _ \ \ / / |/ _  |  _  \/ _ \/ __| \n"
+	@printf "| | | | | \ V /| | (_| | | | |  __/\__ \ \n"
+	@printf "|_| |_| |_|\_/ |_|\__, |_| |_|\___||___/ \n"
+	@printf "                  |___/                  \n"
+	@printf "\e[0m\n"
 	@echo "Compilation terminée !"
 
 $(LIBFT_LIB):
