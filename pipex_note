@@ -1,0 +1,160 @@
+# PIPEX
+
+description du projet :
+- Nous devons recodé le comportement d'un pipe dans un terminal bash
+- Nous devons donc executé une fonction demandé avec un premier argument et utilisé cette sortie pour executé la prochaine fonction demandé avec le deuxieme argument (et plus si bonus)
+- Nous avons plusieurs fonction a notre disposition pour gérer les cas d'erreur ou autre partie qui serait beaucoup trop long a recodé
+
+fonction autorisé :
+# ancien projet;
+- libft
+- ft_printf
+
+# lib unistd.h;
+- write
+- close
+- read
+- access
+- execve
+- fork
+- pipe
+- unlink
+
+# lib fcntl.h;
+- open
+- dup
+- dup2
+
+# lib stdlib.h; 
+- malloc
+- free
+- exit
+
+# lib stdio.h;
+- perror
+
+# lib string.h;
+- strerror
+
+# lib sys/wait.h;
+- wait
+- waitpid
+
+
+
+
+# description des fonctions non codé
+#
+#
+#
+
+write : Fonction pour écrire
+close : Fonction pour fermer un fichier qu'on a ouvert avec open
+read : Fonction qui li un text demandé, un fichier qu'on aurait ouvert avec open
+access : Fonction qui vérifie l'existence et les autorisations d'accès au fichier spécifié
+execve : Fonction exécute le programme correspondant au fichier. Celui-ci doit être un exécutable binaire ou bien un script commençant par une ligne du type
+fork : Fonction qui permet de creer des parents et enfants, un parent sera l'argument d'une commande qu'on va ducliquer et l'enfant sera celui qu'on va utliser dans une autre branche comme pour utiliser execve car cela modifie la valeur
+pipe : Fonction qui permet d'envoyer des donner a des d'autres programme, fonctionne un peu comme open
+unlink : Fonction qui permet de detruire un nom dans le systeme de fichiers
+
+open : Ouvre fichier → retourne fd  
+dup : Duplique fd vers plus petit disponible
+dup2 : Duplique oldfd vers newfd exact (ferme newfd avant)
+
+malloc: Fonction qui permet d'alloué de la mémoire dans la heat
+free: Fonction qui mpermet de libérer la mémoire qui a été alloué avec malloc
+exit: Fonction qui permet de quitté un programme (reprendre en expliquant mieux)
+
+perror:  Fonction qui affiche la sortie d'erreur sous forme de text
+
+strerror: Fonction qui renvoie l'erreur precise
+
+wait: suspend l'excution du processus jusqu'a se que les processus des fonctions enfants on terminer
+waitpid: Tous ces appels système attendent qu’un des fils du rocessus appelant change d’état, et permettent d’obtenir des informations sur le fils en question
+
+
+
+
+#BLOCAGES COMMUNS
+
+fork/exec : if (fork() == 0) execve(...) → parent waitpid().
+pipe : int p[2]; pipe(p); dup2(p[1], STDOUT_FILENO); avant exec.
+dup2 : dup2(old, 1) redirige stdout vers pipe/fichier.
+Norme : Check == -1 systématique + perror("error").
+Mémoire : free après chaque malloc
+
+
+# source :
+https://learn.microsoft.com/fr-fr/
+https://www.man-linux-magique.net/index.html
+[les pages de man sur le site de free.fr](http://manpagesfr.free.fr/consulter.html)
+https://koor.fr/
+https://www.ibm.com/docs/fr
+https://www.die.net/
+cahier de lily
+
+comportement du heredoc :
+
+pipex git:(master) ✗ << test     
+heredoc> oui
+heredoc> bonjour
+heredoc> faut         
+heredoc> que 
+heredoc> je
+heredoc> reproduise
+heredoc> cela
+heredoc> pour
+heredoc> valider?
+heredoc> mon test
+heredoc> ok donc si j'ecris le mot test
+heredoc> cela ne ferme pas parce que test nest pas le premier mot
+heredoc> et si apres test il y a un mot qu es ce aue cela fait ?
+heredoc> test ca par exemple 
+heredoc> ok il faut juste le mot sans rien 
+heredoc> oh le gogole a raconter ta vie dans un heredoc, tu n'as rien d'autre a faire matthieu, sr
+x
+oui
+bonjour
+faut
+que
+je
+reproduise
+cela
+pour
+valider?
+mon test
+ok donc si j'ecris le mot test
+cela ne ferme pas parce que test nest pas le premier mot
+et si apres test il y a un mot qu es ce aue cela fait ?
+test ca par exemple
+ok il faut juste le mot sans rien
+oh le gogole a raconter ta vie dans un heredoc, tu n'as rien d'autre a faire matthieu, srx
+heredoc> test
+➜  pipex git:(master) ✗ 
+
+
+# 1. Norme
+norminette *.c *.h
+
+# 2. Compilation
+make re
+make clean  # Vérifie que .o sont supprimés
+make fclean # Vérifie que l'exécutable est supprimé
+
+# 3. Tests fonctionnels
+./pipex infile "cat" "wc -l" outfile
+./pipex infile "grep test" "wc -w" outfile
+./pipex infile "ls -la" "grep pipex" outfile
+
+# 4. Gestion d'erreurs
+./pipex  # Sans arguments
+./pipex infile  # Arguments manquants
+./pipex fichier_qui_existe_pas "cat" "wc" outfile
+./pipex infile "commandebidon" "wc" outfile
+chmod 000 outfile && ./pipex infile "cat" "wc" outfile
+
+# 5. Comparaison bash
+echo "test1\ntest2" > in
+./pipex in "cat" "wc -l" out1
+< in cat | wc -l > out2
+diff out1 out2  # Doit être identique
