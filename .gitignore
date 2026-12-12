@@ -1,0 +1,7 @@
+*.o
+*.a
+pipex
+.here_doc
+._*
+demo/
+.DS_Store
