@@ -163,6 +163,8 @@ dup2: Bad file descriptor
 
 Cause : le tableau `pipe[2]` est réutilisé pendant toute la chaîne, mais pour plus de trois commandes seul `pipe[0]` est mis à jour (`call_exec_mid_sup3`). `pipe[1]` garde le numéro du tout premier pipe, fermé depuis longtemps. Comme le système redonne toujours le plus petit numéro libre, les pipes suivants reçoivent alternativement les numéros 3 et 4. Une fois sur deux, le côté lecture du dernier pipe porte donc le même numéro que ce vieux `pipe[1]`. Or le dernier enfant commence par `close(pipe[1])` : il ferme sans le savoir le pipe dans lequel il doit lire, et le `dup2` qui suit échoue.
 
+Comment j'en suis arrivé là : j'avais écrit une première version des commandes du milieu qui fonctionnait pour 3 commandes (`call_exec_mid`), puis une autre qui fonctionnait pour plus de 3 (`call_exec_mid_sup3`). Je n'ai pas réussi à écrire une seule fonction qui gère les deux cas, donc j'ai gardé les deux et ajouté un `if` sur le nombre de commandes. C'est ce `if` qui masque le problème : aucune des deux versions ne suit correctement les descripteurs, chacune tombe juste dans son cas, et je n'avais pas testé avec 5 commandes.
+
 Ce que je changerais : ne garder d'une commande à l'autre que le descripteur de lecture du pipe précédent, dans une seule variable, et ne plus jamais refermer un numéro déjà fermé. Les deux fonctions séparées pour « 3 commandes » et « plus de 3 » deviendraient une seule boucle.
 
 ### here_doc
