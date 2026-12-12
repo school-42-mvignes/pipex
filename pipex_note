@@ -111,8 +111,6 @@ heredoc> cela ne ferme pas parce que test nest pas le premier mot
 heredoc> et si apres test il y a un mot qu es ce aue cela fait ?
 heredoc> test ca par exemple 
 heredoc> ok il faut juste le mot sans rien 
-heredoc> oh le gogole a raconter ta vie dans un heredoc, tu n'as rien d'autre a faire matthieu, sr
-x
 oui
 bonjour
 faut
@@ -128,7 +126,6 @@ cela ne ferme pas parce que test nest pas le premier mot
 et si apres test il y a un mot qu es ce aue cela fait ?
 test ca par exemple
 ok il faut juste le mot sans rien
-oh le gogole a raconter ta vie dans un heredoc, tu n'as rien d'autre a faire matthieu, srx
 heredoc> test
 ➜  pipex git:(master) ✗ 
 
